@@ -7,68 +7,82 @@
 <meta name="description" content="官方檔案、民間目擊、新聞、社群與公開通訊的整理，每筆附原始來源連結。">
 <style>
 :root{
-  --bg:#f6f5f1; --panel:#ffffff; --ink:#1d1f24; --muted:#5f6470; --line:#e3e1da;
-  --accent:#2f5d8a; --accent-soft:#e6eef6;
-  --t-official:#2f5d8a; --t-sight:#7a4fa3; --t-comm:#1f7a6d; --t-news:#9a6a12; --t-social:#b04a3c; --t-law:#4a5568;
-  --r-official:#1f7a4d; --r-media:#2f5d8a; --r-academic:#7a4fa3; --r-unverified:#b04a3c;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#14161a; --panel:#1c1f25; --ink:#e8e9ec; --muted:#9aa0ab; --line:#2c3038;
-    --accent:#7fb0e0; --accent-soft:#1f2d3b;
-    --t-official:#7fb0e0; --t-sight:#b99be0; --t-comm:#6cc3b5; --t-news:#e0b45c; --t-social:#e8897b; --t-law:#a8b3c4;
-    --r-official:#6cc79a; --r-media:#7fb0e0; --r-academic:#b99be0; --r-unverified:#e8897b;
-  }
+  --bg:#070a08; --panel:#0d1410; --panel2:#101a14; --ink:#cfe6d4; --muted:#7f9a87; --line:#1d3325;
+  --accent:#5fe39a; --accent-soft:#0f2a1b; --amber:#e3b55f; --red:#d2453a;
+  --t-official:#5fe39a; --t-sight:#b99be0; --t-comm:#6cc3d5; --t-news:#e3b55f; --t-social:#ef8a7c; --t-law:#a8b8c8;
+  --r-official:#5fe39a; --r-media:#8fc2ef; --r-academic:#b99be0; --r-unverified:#e0524a;
+  --mono:"Courier New","Courier","Noto Sans Mono CJK TC","Noto Sans Mono",ui-monospace,monospace;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU","MingLiU",serif;
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,sans-serif;
-  line-height:1.65;font-size:16px}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);line-height:1.7;font-size:16px}
+body{background:
+  radial-gradient(ellipse at 50% -10%,rgba(95,227,154,.10),transparent 60%),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),var(--bg);
+  min-height:100vh}
 a{color:var(--accent)}
 .wrap{max-width:1040px;margin:0 auto;padding:28px 20px 60px}
-header h1{font-size:clamp(1.5rem,3.2vw,2.1rem);margin:0 0 6px;letter-spacing:.02em}
+.casehead{font-family:var(--mono);font-size:.8rem;letter-spacing:.14em;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 0;margin-bottom:18px;text-transform:uppercase}
+.casehead b{color:var(--amber);font-weight:normal}
+header h1{font-family:var(--serif);font-size:clamp(1.6rem,3.6vw,2.4rem);margin:0 0 8px;letter-spacing:.08em;color:#e9f6ec;
+  text-shadow:0 0 14px rgba(95,227,154,.25)}
+header h1 .cur{display:inline-block;width:.55em;height:1em;background:var(--accent);margin-left:.15em;vertical-align:-.12em;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){header h1 .cur{animation:none}}
 header p{margin:0;color:var(--muted)}
-.updated{margin-top:6px;font-size:.88rem;color:var(--muted)}
-.updated.stale{color:var(--r-unverified)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0}
-.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.kpi b{display:block;font-size:1.7rem;font-variant-numeric:tabular-nums;line-height:1.2}
-.kpi span{color:var(--muted);font-size:.88rem}
-.controls{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;
-  display:flex;flex-direction:column;gap:12px;position:sticky;top:0;z-index:5}
+.updated{margin-top:8px;font-family:var(--mono);font-size:.82rem;color:var(--accent)}
+.updated.stale{color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:14px 16px;position:relative}
+.kpi:before{content:"";position:absolute;inset:0;border-left:3px solid var(--accent);opacity:.6;pointer-events:none}
+.kpi b{display:block;font-family:var(--mono);font-size:1.9rem;line-height:1.2;color:var(--accent);font-variant-numeric:tabular-nums;
+  text-shadow:0 0 10px rgba(95,227,154,.35)}
+.kpi span{color:var(--muted);font-size:.85rem;font-family:var(--mono);letter-spacing:.08em}
+.controls{background:rgba(13,20,16,.96);border:1px solid var(--line);border-radius:4px;padding:14px 16px;
+  display:flex;flex-direction:column;gap:12px;position:sticky;top:0;z-index:5;backdrop-filter:blur(4px)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.row label.lbl{font-size:.85rem;color:var(--muted);min-width:4.5em}
-.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;
-  padding:4px 12px;font-size:.9rem;cursor:pointer;font-family:inherit}
-.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-@media (prefers-color-scheme: dark){.chip[aria-pressed="true"]{color:#10141a}}
-.chip .n{opacity:.7;margin-left:4px;font-variant-numeric:tabular-nums}
-input[type=search]{flex:1;min-width:200px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;
-  background:var(--bg);color:var(--ink);font:inherit}
-.toggle{display:flex;align-items:center;gap:6px;font-size:.92rem;cursor:pointer}
-.resultline{color:var(--muted);font-size:.88rem;margin:16px 2px 4px}
-.month{margin:26px 0 8px;font-size:1rem;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:4px}
-.card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c,var(--accent));
-  border-radius:10px;padding:14px 16px;margin:10px 0}
-.card.tw{box-shadow:inset 0 0 0 1px var(--accent-soft)}
-.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:.83rem;color:var(--muted)}
-.tag{border-radius:6px;padding:1px 8px;font-size:.8rem;border:1px solid currentColor}
+.row label.lbl{font-family:var(--mono);font-size:.8rem;color:var(--muted);min-width:5em;letter-spacing:.1em}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:2px;
+  padding:3px 11px;font-size:.88rem;cursor:pointer;font-family:var(--mono)}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#04110a}
+.chip .n{opacity:.7;margin-left:4px}
+input[type=search]{flex:1;min-width:200px;padding:8px 12px;border:1px solid var(--line);border-radius:2px;
+  background:#050806;color:var(--accent);font-family:var(--mono);font-size:.92rem;caret-color:var(--accent)}
+input[type=search]::placeholder{color:#4d6a57}
+input[type=search]:focus{outline:1px solid var(--accent)}
+.toggle{display:flex;align-items:center;gap:6px;font-size:.9rem;cursor:pointer;font-family:var(--mono);color:var(--amber)}
+.toggle input{accent-color:var(--amber)}
+.resultline{color:var(--muted);font-family:var(--mono);font-size:.82rem;margin:18px 2px 4px;letter-spacing:.08em}
+.month{margin:30px 0 8px;font-family:var(--mono);font-size:.9rem;color:var(--amber);letter-spacing:.2em;font-weight:normal;
+  border-bottom:1px dashed var(--line);padding-bottom:4px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-left:3px solid var(--c,var(--accent));
+  border-radius:3px;padding:14px 18px 14px 18px;margin:12px 0;position:relative;overflow:hidden}
+.card.tw{border-color:#3a4f2a;border-left-color:var(--amber)}
+.fileno{font-family:var(--mono);font-size:.74rem;color:#5d7a66;letter-spacing:.16em}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:.8rem;color:var(--muted);font-family:var(--mono);margin-top:2px}
+.tag{border-radius:2px;padding:0 7px;font-size:.78rem;border:1px solid currentColor}
 .tag.type{color:var(--c)}
-.tag.rel{color:var(--rc)}
-.tag.twbadge{color:var(--accent);background:var(--accent-soft);border-color:transparent}
-.card h3{margin:6px 0 4px;font-size:1.05rem;line-height:1.45}
-.card p{margin:4px 0 8px}
-.src{font-size:.85rem;color:var(--muted)}
+.tag.twbadge{color:#120d02;background:var(--amber);border-color:var(--amber)}
+.stamp{position:absolute;top:12px;right:14px;font-family:var(--mono);font-weight:bold;font-size:.8rem;letter-spacing:.2em;
+  color:var(--rc);border:2px solid var(--rc);padding:1px 8px;transform:rotate(-6deg);opacity:.85;text-transform:uppercase;background:rgba(0,0,0,.25)}
+.card h3{margin:8px 0 4px;font-size:1.08rem;line-height:1.5;color:#eef8f0;padding-right:96px}
+.card p{margin:4px 0 8px;color:#c0d6c5}
+.src{font-size:.8rem;color:var(--muted);font-family:var(--mono)}
 .src a{word-break:break-all}
-.empty{text-align:center;color:var(--muted);padding:40px 0}
-footer{margin-top:40px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:14px}
-@media print{.controls{position:static}}
+.empty{text-align:center;color:var(--muted);padding:40px 0;font-family:var(--mono)}
+footer{margin-top:44px;color:var(--muted);font-size:.82rem;border-top:1px solid var(--line);padding-top:14px;font-family:var(--mono);line-height:1.8}
+@media (max-width:560px){.card h3{padding-right:0;margin-top:30px}}
+@media print{.controls{position:static}body{background:#fff;color:#000}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>UFO國會觀測站：外星人與台灣關係</h1>
+    <div class="casehead"><span>案卷 <b>UFO-TW</b></span><span>分類：<b>不明飛行現象</b></span><span>來源：<b>公開資料</b></span><span id="caseCount"></span></div>
+    <h1>UFO國會觀測站：外星人與台灣關係<span class="cur" aria-hidden="true"></span></h1>
     <p>官方檔案、民間目擊、新聞、社群與公開通訊的整理，每筆附原始來源連結。</p>
     <div class="updated" id="updated"></div>
   </header>
@@ -77,7 +91,7 @@ footer{margin-top:40px;color:var(--muted);font-size:.85rem;border-top:1px solid 
 
   <section class="controls" aria-label="篩選">
     <div class="row">
-      <input type="search" id="q" placeholder="搜尋標題、摘要、地點、來源…" aria-label="搜尋">
+      <input type="search" id="q" placeholder="> 搜尋案卷：標題、摘要、地點、來源" aria-label="搜尋">
       <label class="toggle"><input type="checkbox" id="twOnly"> 只看台灣</label>
     </div>
     <div class="row" id="typeRow"><label class="lbl">類別</label></div>
@@ -88,7 +102,7 @@ footer{margin-top:40px;color:var(--muted);font-size:.85rem;border-top:1px solid 
   <main id="list"></main>
 
   <footer>
-    只收集公開資料。收錄不代表事件與外星人有關；除非原始來源本身如此主張，並會註明是誰說的。
+    // 只收集公開資料。收錄不代表事件與外星人有關；除非原始來源本身如此主張，並會註明是誰說的。
     「未證實」項目多來自社群或民眾通報，請以原始來源為準。
   </footer>
 </div>
@@ -174,10 +188,11 @@ footer{margin-top:40px;color:var(--muted);font-size:.85rem;border-top:1px solid 
     var tc = TYPE_COLOR[e.type] || "--accent";
     var rc = REL_COLOR[e.reliability] || "--muted";
     return '<article class="card'+(tw?' tw':'')+'" style="--c:var('+tc+');--rc:var('+rc+')">'+
+      '<span class="stamp">'+esc(e.reliability)+'</span>'+
+      '<div class="fileno">檔案 #'+String(e._no).padStart(4,'0')+'</div>'+
       '<div class="meta">'+
         '<time datetime="'+esc(e.date)+'">'+esc(e.date)+'</time>'+
         '<span class="tag type">'+esc(e.type)+'</span>'+
-        '<span class="tag rel">'+esc(e.reliability)+'</span>'+
         (tw?'<span class="tag twbadge">台灣</span>':'')+
         (e.media && e.media!=="無" ? '<span>'+esc(e.media)+'</span>' : '')+
         (e.place ? '<span>📍 '+esc(e.place)+'</span>' : '')+
@@ -204,6 +219,8 @@ footer{margin-top:40px;color:var(--muted);font-size:.85rem;border-top:1px solid 
   function init(arr, updated){
     data = (Array.isArray(arr)?arr:[]).filter(function(e){return e && e.title;});
     data.sort(function(a,b){return (b.date||"").localeCompare(a.date||"");});
+    data.forEach(function(e,i){ e._no = data.length - i; });
+    el("caseCount").innerHTML = '在案：<b>'+data.length+'</b> 件';
     showUpdated(updated);
     kpis();
     el("typeRow").querySelectorAll(".chip").forEach(function(n){n.remove();});
